@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITSC Cross-Channel Operations Digest May–June 2026</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css" />
+  <style>
+    :root {
+      --accent:  #e8643a;
+      --accent2: #4fc3f7;
+      --success: #81c784;
+      --warn:    #ffb74d;
+    }
+    .reveal { font-family: 'Segoe UI', 'Noto Sans TC', sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 {
+      font-family: 'Segoe UI', 'Noto Sans TC', sans-serif;
+      font-weight: 700; letter-spacing: -0.02em;
+    }
+    .reveal h1 { font-size: 2.2em; }
+    .reveal h2 { font-size: 1.5em; color: var(--accent2); }
+    .reveal .progress { color: var(--accent); }
+    .reveal .fragment { opacity: 0.2; }
+    .reveal .fragment.visible { opacity: 1; }
+    .title-slide { text-align: center; }
+    .title-slide .tag {
+      display: inline-block; background: var(--accent); color: #fff;
+      padding: 4px 14px; border-radius: 20px; font-size: 0.55em;
+      letter-spacing: 0.08em; margin-bottom: 0.8em; font-weight: 600;
+    }
+    .title-slide .subtitle { font-size: 0.75em; color: #aaa; margin-top: 0.5em; }
+    .title-slide .author { margin-top: 2em; font-size: 0.5em; color: #888; }
+    .stat-row { display: flex; gap: 20px; justify-content: center; margin-top: 1em; }
+    .stat-card {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px; padding: 20px 26px; text-align: center; flex: 1;
+    }
+    .stat-card .num { font-size: 1.8em; font-weight: 800; color: var(--accent); line-height: 1; }
+    .stat-card .label { font-size: 0.42em; color: #ccc; margin-top: 6px; }
+    .adv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 0.6em; }
+    .adv-card {
+      background: rgba(255,255,255,0.05); border-top: 4px solid var(--accent2);
+      border-radius: 8px; padding: 16px; text-align: center;
+    }
+    .adv-card .adv-title { font-size: 0.5em; font-weight: 700; color: var(--accent2); margin-bottom: 6px; }
+    .adv-card .adv-desc  { font-size: 0.4em; color: #bbb; line-height: 1.6; }
+    .vs-grid { display: grid; grid-template-columns: 1fr 60px 1fr; gap: 0; align-items: start; margin-top: 0.6em; }
+    .vs-col { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 18px; }
+    .vs-col.left-col  { border-top: 3px solid var(--accent2); }
+    .vs-col.right-col { border-top: 3px solid var(--warn); }
+    .vs-label { font-size: 0.7em; font-weight: 700; margin-bottom: 10px; letter-spacing: 0.05em; }
+    .vs-label.left  { color: var(--accent2); }
+    .vs-label.right { color: var(--warn); }
+    .vs-center { display: flex; align-items: center; justify-content: center; font-size: 1.4em; font-weight: 900; color: #555; }
+    .vs-col ul { font-size: 0.42em; list-style: none; padding: 0; margin: 0; }
+    .vs-col ul li { padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .vs-col ul li:last-child { border-bottom: none; }
+    .vs-col ul li::before { content: "✦ "; opacity: 0.5; }
+    .quote-box {
+      background: rgba(255,255,255,0.05); border-left: 4px solid var(--accent);
+      border-radius: 8px; padding: 20px 24px; margin: 0.8em 0;
+      font-size: 0.55em; color: #ddd; font-style: italic; line-height: 1.7;
+    }
+    .quote-author { font-size: 0.4em; color: #888; text-align: right; margin-top: 8px; font-style: normal; }
+    .end-slide { text-align: center; }
+    .end-slide .big { font-size: 3em; margin-bottom: 0.2em; }
+    .end-slide .tagline { font-size: 0.65em; color: #aaa; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+    table { width: 100%; border-collapse: collapse; margin: 0.8em 0; font-size: 0.4em; }
+    th { text-align: left; color: var(--accent2); border-bottom: 2px solid var(--accent2); padding: 8px; }
+    td { padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: top; }
+    code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--accent2); }
+    .slide-icon { width: 48px; height: 48px; margin: 0 auto 8px; display: block; filter: drop-shadow(0 0 10px rgba(79,195,247,0.6)); }
+    .bg-gradient-1 { background: radial-gradient(circle at 20% 30%, rgba(79,195,247,0.15) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(232,100,58,0.12) 0%, transparent 50%), linear-gradient(135deg, #0d1117 0%, #1a1a2e 100%); }
+    .bg-gradient-2 { background: radial-gradient(circle at 60% 20%, rgba(129,199,132,0.12) 0%, transparent 45%), radial-gradient(circle at 30% 80%, rgba(79,195,247,0.1) 0%, transparent 45%), linear-gradient(160deg, #0f0c29 0%, #1a1a2e 100%); }
+    .bg-gradient-3 { background: radial-gradient(ellipse at 50% 50%, rgba(232,100,58,0.15) 0%, transparent 50%), linear-gradient(135deg, #0d1117 0%, #16213e 100%); }
+    .highlight-green { color: var(--success); font-weight: 700; }
+    .highlight-orange { color: var(--accent); font-weight: 700; }
+    .highlight-blue { color: var(--accent2); font-weight: 700; }
+    .priority-high { color: var(--accent); font-weight: 700; }
+    .priority-med { color: var(--warn); font-weight: 700; }
+    .priority-low { color: #888; font-weight: 700; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+  <!-- Slide 1: Cover -->
+  <section class="bg-gradient-1" data-background-opacity="0.35">
+    <div class="title-slide">
+      <div class="tag">ITSC OPERATIONS DIGEST</div>
+      <h1>Cross-Channel Operations</h1>
+      <h2 style="color:var(--accent); margin-top:0.2em;">May – June 2026</h2>
+      <p class="subtitle">Mailbox · Calendars · SharePoint · Teams<br/>Reporting Period: 1 May – 16 June 2026</p>
+      <p class="author">Prepared for Danny LAM | Information Technology Services Centre<br/>The Hang Sheng University of Hong Kong</p>
+    </div>
+  </section>
+
+  <!-- Slide 2: Two-Act Story -->
+  <section class="bg-gradient-2" data-background-opacity="0.3">
+    <h2>The Two-Act Story</h2>
+    <div class="vs-grid">
+      <div class="vs-col left-col">
+        <div class="vs-label left">ACT I — MAY</div>
+        <ul>
+          <li>Planning &amp; delivery load</li>
+          <li>2026/27 budget drafting</li>
+          <li>Campus renovation &amp; relocation</li>
+          <li>Exam-support peak absorbed</li>
+          <li>USS Knowledge base built from scratch</li>
+        </ul>
+      </div>
+      <div class="vs-center">→</div>
+      <div class="vs-col right-col">
+        <div class="vs-label right">ACT II — JUNE</div>
+        <ul>
+          <li>Execution &amp; governance</li>
+          <li>Budget endorsed by Prof. Mok</li>
+          <li>ITAC governance meeting held</li>
+          <li>51 Mac Mini procurement approved</li>
+          <li>Shek Mun 11/F build-out active</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Key Numbers -->
+  <section>
+    <h2>By the Numbers</h2>
+    <div class="stat-row">
+      <div class="stat-card fragment">
+        <div class="num">4</div>
+        <div class="label">Channels Reviewed</div>
+      </div>
+      <div class="stat-card fragment">
+        <div class="num">42</div>
+        <div class="label">USS Events</div>
+      </div>
+      <div class="stat-card fragment">
+        <div class="num">200</div>
+        <div class="label">PCs Delivered</div>
+      </div>
+      <div class="stat-card fragment">
+        <div class="num">$1.7M</div>
+        <div class="label">USS Capex Trimmed</div>
+      </div>
+    </div>
+    <p class="fragment" style="font-size:0.45em; color:#aaa; margin-top:1.5em; text-align:center;">
+      4 channels: Outlook Mailbox · 4 USS Calendars · 4 SharePoint Folders · 6 Teams Chats
+    </p>
+  </section>
+
+  <!-- Slide 4: Recent Changes Timeline -->
+  <section class="bg-gradient-3" data-background-opacity="0.3">
+    <h2>Recent Changes — Top 10</h2>
+    <table>
+      <tr><th>Date</th><th>Change</th><th>Impact</th></tr>
+      <tr class="fragment"><td>16 Jun</td><td>Campus login incident resolved</td><td>RC IMS server restored</td></tr>
+      <tr class="fragment"><td>16 Jun</td><td>A404 LED Cave cabling timeline</td><td>Trunking delayed; 3 days once ready</td></tr>
+      <tr class="fragment"><td>15 Jun</td><td>N501 AV equipment purchase request</td><td>$16,500 — awaiting approval</td></tr>
+      <tr class="fragment"><td>13–14 Jun</td><td>AV reliability alerts (D603)</td><td>Recurring faults — PM candidate</td></tr>
+      <tr class="fragment"><td>12 Jun</td><td>89th SIGUS meeting delivered</td><td>HSUHK sharing via Zoom</td></tr>
+      <tr class="fragment"><td>12 Jun</td><td>Oracle Procure-to-Pay UAT</td><td>ITSC key users nominated</td></tr>
+      <tr class="fragment"><td>9 Jun</td><td>51 Mac Mini procurement approved</td><td>$435,285 — Senco quote</td></tr>
+      <tr class="fragment"><td>8 Jun</td><td>ITAC 1st meeting held</td><td>Prof. Mok thanked ITSC</td></tr>
+      <tr class="fragment"><td>4 Jun</td><td>2026/27 budget endorsed</td><td>Capex $7.08M → $5.38M (−$1.7M)</td></tr>
+      <tr class="fragment"><td>4 Jun</td><td>PC Procurement re-scoped</td><td>Standard PCs 30→80; cycle 7→9 yrs</td></tr>
+    </table>
+  </section>
+
+  <!-- Slide 5: Teams Channels Deep Dive -->
+  <section class="bg-gradient-1" data-background-opacity="0.25">
+    <h2>Microsoft Teams — 6 Group Chats</h2>
+    <div class="adv-grid">
+      <div class="adv-card fragment">
+        <svg class="slide-icon" viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="8" fill="none" stroke="#4fc3f7" stroke-width="3"/><polyline points="20,32 28,40 44,24" fill="none" stroke="#4fc3f7" stroke-width="3" stroke-linecap="round"/></svg>
+        <div class="adv-title">ITSC Team Heads</div>
+        <div class="adv-desc">Budget endorsed, ITAC prep, HTTP/2 security hardening, Copilot rollout</div>
+      </div>
+      <div class="adv-card fragment">
+        <svg class="slide-icon" viewBox="0 0 64 64"><circle cx="32" cy="24" r="10" fill="none" stroke="#e8643a" stroke-width="3"/><circle cx="32" cy="46" r="14" fill="none" stroke="#e8643a" stroke-width="3" stroke-dasharray="4,3"/></svg>
+        <div class="adv-title">Classroom &amp; Event Support</div>
+        <div class="adv-desc">D201 flag-raising, CR Gallery, SBS Inauguration; N204 projector replaced</div>
+      </div>
+      <div class="adv-card fragment">
+        <svg class="slide-icon" viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" rx="4" fill="none" stroke="#81c784" stroke-width="3"/><line x1="12" y1="28" x2="52" y2="28" stroke="#81c784" stroke-width="2"/><line x1="32" y1="12" x2="32" y2="52" stroke="#81c784" stroke-width="2"/></svg>
+        <div class="adv-title">Change Management</div>
+        <div class="adv-desc">Soundcraft mixers replaced; Kramer VP440X installed; wireless mic upgrades</div>
+      </div>
+      <div class="adv-card fragment">
+        <svg class="slide-icon" viewBox="0 0 64 64"><path d="M16 48 L16 20 L32 12 L48 20 L48 48 Z" fill="none" stroke="#ffb74d" stroke-width="3"/><rect x="26" y="34" width="12" height="14" fill="none" stroke="#ffb74d" stroke-width="2"/></svg>
+        <div class="adv-title">PC Procurement 2026/27</div>
+        <div class="adv-desc">Spec re-scoped; 200 PCs delivered; 149+51 due 15 Jun; Mac Mini approved</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Calendars Overview -->
+  <section class="bg-gradient-2" data-background-opacity="0.3">
+    <h2>Outlook Calendars — Activity Volume</h2>
+    <table>
+      <tr><th>Calendar</th><th>Events</th><th>Highlights</th></tr>
+      <tr class="fragment"><td>Your Outlook</td><td><span class="highlight-blue">23</span></td><td>ITAC, Budget Review, Jedex POC, Shek Mun visits</td></tr>
+      <tr class="fragment"><td>USS Event</td><td><span class="highlight-blue">42</span></td><td>CR002/Gallery, D201, A401, M-Hall — ceremonies &amp; awards</td></tr>
+      <tr class="fragment"><td>USS Duty Roster</td><td><span class="highlight-blue">20</span></td><td>Weekly Saturday duty + staff leave</td></tr>
+      <tr class="fragment"><td>USS PT Roster</td><td><span class="highlight-blue">24</span></td><td>Standard 09:00–17:00; extended evenings on events</td></tr>
+      <tr class="fragment"><td>USS Night Shift</td><td><span class="highlight-blue">23</span></td><td>Near-daily 11:15–20:00, zero gaps — rotation: Tony/Jacky/Samuel</td></tr>
+      <tr class="fragment"><td>USS Task</td><td><span class="highlight-blue">~200</span></td><td>Exam support (May) → PC replacement, SPSS/Python installs (Jun)</td></tr>
+    </table>
+  </section>
+
+  <!-- Slide 7: SharePoint & Mailbox -->
+  <section>
+    <h2>SharePoint &amp; Mailbox Activity</h2>
+    <div class="adv-grid">
+      <div class="adv-card fragment">
+        <div class="adv-title" style="color:var(--success);">SharePoint Folders</div>
+        <div class="adv-desc">
+          <span class="highlight-green">[00] USS Team Projects</span> — ~16 items, new Knowledge base<br/><br/>
+          <span class="highlight-orange">[01] AV Team Projects</span> — ~7 items, AV Inventory 2.0<br/><br/>
+          <span class="highlight-blue">[02] Events Support</span> — ~12 items, 6 new event folders<br/><br/>
+          <span style="color:#888;">[03] IT Team Projects</span> — 0 items, quiet stream
+        </div>
+      </div>
+      <div class="adv-card fragment">
+        <div class="adv-title" style="color:var(--accent2);">Mailbox Highlights</div>
+        <div class="adv-desc">
+          <span class="highlight-blue">Shek Mun 11F</span> — AVoIP PR2600411 pending<br/><br/>
+          <span class="highlight-orange">A404 LED Cave</span> — cabling 17–18 Jun<br/><br/>
+          <span class="highlight-green">D201 lighting upgrade</span> — tiered quotes requested<br/><br/>
+          <span style="color:#888;">Zoom licence</span> — expiring 16 Jul, auto-renew off
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Key Insights -->
+  <section class="bg-gradient-3" data-background-opacity="0.3">
+    <h2>Observations &amp; Insights</h2>
+    <div style="font-size:0.48em; color:#ccc; line-height:2.2;">
+      <p class="fragment">✅ <strong>Budget cycle closed cleanly</strong> — from drafting in May to endorsement in June, with disciplined $1.70M USS Capex reduction</p>
+      <p class="fragment">✅ <strong>PC Procurement 2026/27</strong> is the dominant project: spec re-scoped, delivery began on time, M803 storage now the live risk</p>
+      <p class="fragment">✅ <strong>USS Knowledge base</strong> is a strong operational-maturity move — consolidating fault-handling, diagrams, inventory</p>
+      <p class="fragment">✅ <strong>Night-shift coverage</strong> held with zero gaps — credit to roster discipline</p>
+      <p class="fragment">⚠️ <strong>AV reliability "noise"</strong> — recurring device warnings, projector failures — candidate for proactive monitoring</p>
+      <p class="fragment">⚠️ <strong>IT Team Projects</strong> SharePoint shows no May–Jun activity — worth confirming</p>
+    </div>
+  </section>
+
+  <!-- Slide 9: Recommendations -->
+  <section class="bg-gradient-1" data-background-opacity="0.3">
+    <h2>Recommendations &amp; Pending Actions</h2>
+    <table>
+      <tr><th>Action</th><th>Priority</th></tr>
+      <tr class="fragment"><td>Renew Zoom account #51217072 (expiring 16 Jul)</td><td><span class="priority-high">● HIGH</span></td></tr>
+      <tr class="fragment"><td>Approve N501 AV equipment purchase ($16,500)</td><td><span class="priority-high">● HIGH</span></td></tr>
+      <tr class="fragment"><td>Action Shek Mun AVoIP eProcurement (PR2600411)</td><td><span class="priority-high">● HIGH</span></td></tr>
+      <tr class="fragment"><td>Confirm 15 Jun PC batch + M803 storage plan</td><td><span class="priority-high">● HIGH</span></td></tr>
+      <tr class="fragment"><td>Confirm Mac Mini delivery schedule (51 sets approved)</td><td><span class="priority-med">● MEDIUM</span></td></tr>
+      <tr class="fragment"><td>Plan preventive AV maintenance</td><td><span class="priority-med">● MEDIUM</span></td></tr>
+      <tr class="fragment"><td>Confirm status of IT Team Projects stream</td><td><span class="priority-low">● LOW</span></td></tr>
+    </table>
+  </section>
+
+  <!-- Slide 10: Upcoming -->
+  <section class="bg-gradient-2" data-background-opacity="0.25">
+    <h2>Looking Ahead — 17 Jun to 16 Jul 2026</h2>
+    <div style="font-size:0.48em; color:#ccc; line-height:2;">
+      <p class="fragment">🔌 <strong>17–19 Jun</strong> — A404 Cabling works (3 parts), A404 blocked</p>
+      <p class="fragment">🎤 <strong>18 Jun</strong> — (STFL) Town Hall; Smart Campus Display Pilot</p>
+      <p class="fragment">🏆 <strong>17 Jun</strong> — Junzi Awards Rehearsal &amp; Ceremony (D201)</p>
+      <p class="fragment">🤖 <strong>23 Jun</strong> — AI Productivity with Copilot session (Teams)</p>
+      <p class="fragment">🎮 <strong>27 Jun</strong> — MKT × CTFLife Marketing Mini-Hackathon (A401)</p>
+      <p class="fragment">📺 <strong>26–27 Jun</strong> — D714 Xiaomi 100" TV install</p>
+      <p class="fragment">🎬 <strong>8–10 Jul</strong> — D801 Symposium recording</p>
+      <p class="fragment">🏅 <strong>4 Jul</strong> — HK Young Financial Planning Elite Challenge</p>
+    </div>
+  </section>
+
+  <!-- Slide 11: End -->
+  <section class="bg-gradient-3" data-background-opacity="0.4">
+    <div class="end-slide">
+      <svg style="width:120px;height:120px;margin:0 auto 1rem;display:block;filter:drop-shadow(0 0 24px rgba(79,195,247,0.7));" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="28" fill="none" stroke="#4fc3f7" stroke-width="3"/>
+        <path d="M20 24 L28 32 L44 20" fill="none" stroke="#4fc3f7" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <h1 style="color:var(--accent2);">Digest Complete</h1>
+      <p class="tagline">4 channels · 42 events · 200 PCs · $1.7M savings</p>
+      <p style="margin-top:2em; font-size:0.45em; color:#666;">Prepared by Microsoft Copilot Cowork · Sources: Outlook, USS Calendars, SharePoint, Teams</p>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    transition: 'slide',
+    transitionSpeed: 'default',
+    backgroundTransition: 'fade',
+    center: true,
+    progress: true,
+    controls: true,
+    slideNumber: 'c/t',
+    plugins: []
+  });
+</script>
+</body>
+</html>
